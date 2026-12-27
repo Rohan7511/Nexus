@@ -1,5 +1,11 @@
 <h1 align="center"><b>NEXUS</b></h1>
 
+<div align="center">
+
+  ![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-339933) ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E)
+
+  </div>
+
 **Nexus checks whether native Node.js dependencies can safely run on a different Node.js runtime before you run them.**
 
 When switching Node versions, not every native package needs rebuilding. Nexus analyzes `.node` binaries and determines, per artifact:
@@ -9,7 +15,7 @@ When switching Node versions, not every native package needs rebuilding. Nexus a
 - the exact reason they fail
 - which packages actually need rebuilding
 
-## Table of Contents
+<h2 align="center">Table of Contents</h2>
 
 - [Why?](#why)
 - [Example](#example)
@@ -32,7 +38,7 @@ When switching Node versions, not every native package needs rebuilding. Nexus a
 
 ---
 
-## Why?
+<h2 align="center">Why?</h2>
 
 Traditional dependency tooling can treat a Node runtime change as an installation-wide compatibility problem.
 
@@ -55,7 +61,7 @@ Node version changes
         └── Package D → still compatible ✓
 ```
 
-## Example
+<h2 align="center">Example</h2>
 
 ```bash
 nexus check --all
@@ -76,7 +82,7 @@ compatible -- 3 package(s)
 3 of 4 package(s) are fine and need no rebuild.
 ```
 
-## What Nexus Currently Checks
+<h2 align="center">What Nexus Currently Checks</h2>
 
 Nexus currently focuses on **native Node.js artifacts (`.node`)**.
 
@@ -93,15 +99,15 @@ It can analyze:
 
 Nexus does **not currently replace npm, pnpm, Yarn, or Node version managers**.
 
-## Installation
+<h2 align="center">Installation</h2>
 
 Requires Node.js 22 or later.
 
 ### From source
 
 ```bash
-git clone <repository-url>
-cd nexus
+git clone https://github.com/Rohan7511/Nexus.git
+cd Nexus
 npm install
 ```
 
@@ -127,7 +133,7 @@ Then:
 nexus check /path/to/project
 ```
 
-## Commands
+<h2 align="center">Commands</h2>
 
 Check a project:
 
@@ -161,7 +167,7 @@ nexus rebuild
 
 > `rebuild` is currently a planning feature. Nexus identifies what needs rebuilding; automatic rebuilding is future work.
 
-## Current Limitation
+<h2 align="center">Current Limitation</h2>
 
 Nexus currently solves **native runtime compatibility**, not general JavaScript package compatibility.
 
@@ -183,7 +189,7 @@ Nexus's current thesis is narrower:
 
 ---
 
-## The Story Behind Nexus
+<h2 align="center">The Story Behind Nexus</h2>
 
 ### Where the Idea Came From
 Nexus started with a simple question: *Why does every Node.js project need to independently deal with the consequences of changing Node versions?*
@@ -249,14 +255,14 @@ The value I want to demonstrate through this project is not that I personally ty
 
 ---
 
-## The Principle Behind Nexus
+<h2 align="center">The Principle Behind Nexus</h2>
 
 Don't rebuild because the runtime changed.
 Rebuild only when the artifact proves it cannot survive the change.
 
 ---
 
-## Roadmap
+<h2 align="center">Roadmap</h2>
 
 - [ ] Automatic rebuild execution
 - [ ] Full Linux validation
@@ -270,7 +276,7 @@ Rebuild only when the artifact proves it cannot survive the change.
 - [ ] Environment-level dependency and runtime management
 - [ ] Expand beyond native artifacts where a sound per-package compatibility model is possible
 
-## Long-Term Vision
+<h2 align="center">Long-Term Vision</h2>
 
 Nexus is exploring a more efficient model for Node.js runtime switching:
 
@@ -288,7 +294,7 @@ Rebuild only what doesn't.
 
 The goal is to eventually make Nexus and existing package managers work together: **pnpm/npm/Yarn manage packages, while Nexus provides compatibility intelligence about what can survive a runtime change.**
 
-## Status
+<h2 align="center">Status</h2>
 
 **Experimental.**
 
